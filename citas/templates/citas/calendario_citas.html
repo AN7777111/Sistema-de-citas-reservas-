@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{# Eliminado filtro personalizado, no es necesario #}
+{% block content %}
+<h2>Calendario de Citas (Semana Actual)</h2>
+<table border="1">
+    <tr>
+        {% for day in days %}
+            <th>{{ day.nombre }} {{ day.fecha|date:"d/m" }}</th>
+        {% endfor %}
+    </tr>
+    <tr>
+        {% for day in days %}
+            <td>
+                {% for cita in citas_por_dia|dictsort:day.fecha %}
+                    <div>{{ cita.hora_inicio }} - {{ cita.hora_fin }}<br>{{ cita.cliente }}<br>{{ cita.descripcion }}</div>
+                {% empty %}
+                    <div>Sin citas</div>
+                {% endfor %}
+            </td>
+        {% endfor %}
+    </tr>
+</table>
+<a href="{% url 'agendar_cita' %}">Agendar nueva cita</a>
+{% endblock %}

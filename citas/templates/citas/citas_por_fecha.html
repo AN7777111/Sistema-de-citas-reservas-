@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Consultar Citas por Fecha</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Buscar</button>
+</form>
+{% if citas is not None %}
+    <h3>Citas para {{ fecha }}</h3>
+    <ul>
+        {% for cita in citas %}
+            <li>{{ cita.hora_inicio }} - {{ cita.hora_fin }} | {{ cita.cliente }} | {{ cita.descripcion }}</li>
+        {% empty %}
+            <li>No hay citas para esta fecha.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<a href="{% url 'agendar_cita' %}">Agendar nueva cita</a>
+{% endblock %}

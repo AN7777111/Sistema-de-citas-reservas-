@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Lista de Citas</h2>
+<ul>
+    {% for cita in citas %}
+        <li>{{ cita.fecha }} {{ cita.hora_inicio }} - {{ cita.hora_fin }} | {{ cita.cliente }} | {{ cita.descripcion }}</li>
+    {% empty %}
+        <li>No hay citas registradas.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'agendar_cita' %}">Agendar nueva cita</a>
+{% endblock %}

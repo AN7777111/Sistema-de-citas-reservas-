@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Citas</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <span class="logo">AgendaPro</span>
+        <div class="nav-links">
+            <a href="/clientes/lista/">Clientes</a>
+            <a href="/citas/lista/">Citas</a>
+            <a href="/citas/por-fecha/">Buscar por fecha</a>
+            <a href="/citas/calendario/">Calendario</a>
+        </div>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <span style="color:#232272;font-weight:600;">Hola, {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="button">Cerrar sesión</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="color:#6c3ef4;font-weight:700;">Iniciar sesión</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
