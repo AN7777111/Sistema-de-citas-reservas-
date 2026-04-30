@@ -35,16 +35,19 @@ class ConsultaFechaForm(forms.Form):
 @login_required
 def citas_por_fecha(request):
 	citas = None
-	fecha = None
+	desde = None
+	hasta = None
+	from .forms import ConsultaRangoFechasForm
 	if request.method == 'POST':
-		form = ConsultaFechaForm(request.POST)
+		form = ConsultaRangoFechasForm(request.POST)
 		if form.is_valid():
-			fecha = form.cleaned_data['fecha']
+			desde = form.cleaned_data['desde']
+			hasta = form.cleaned_data['hasta']
 			from .models import Cita
-			citas = Cita.objects.filter(fecha=fecha).order_by('hora_inicio')
+			citas = Cita.objects.filter(fecha__gte=desde, fecha__lte=hasta).order_by('fecha', 'hora_inicio')
 	else:
-		form = ConsultaFechaForm(initial={'fecha': timezone.now().date()})
-	return render(request, 'citas/citas_por_fecha.html', {'form': form, 'citas': citas, 'fecha': fecha})
+		form = ConsultaRangoFechasForm()
+	return render(request, 'citas/citas_por_fecha.html', {'form': form, 'citas': citas, 'desde': desde, 'hasta': hasta})
 
 
 # Visualización tipo calendario (semana actual)

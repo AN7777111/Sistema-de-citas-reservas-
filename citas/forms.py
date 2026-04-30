@@ -1,5 +1,11 @@
+
+
 from django import forms
 from .models import Cita
+
+class ConsultaRangoFechasForm(forms.Form):
+    desde = forms.DateField(label='Desde', widget=forms.DateInput(attrs={'type': 'date'}))
+    hasta = forms.DateField(label='Hasta', widget=forms.DateInput(attrs={'type': 'date'}))
 
 class CitaForm(forms.ModelForm):
     class Meta:

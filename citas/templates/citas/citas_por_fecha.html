@@ -1,18 +1,18 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Consultar Citas por Fecha</h2>
+<h2>Consultar Citas por Rango de Fechas</h2>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Buscar</button>
 </form>
 {% if citas is not None %}
-    <h3>Citas para {{ fecha }}</h3>
+    <h3>Citas{% if desde and hasta %} desde {{ desde }} hasta {{ hasta }}{% endif %}</h3>
     <ul>
         {% for cita in citas %}
-            <li>{{ cita.hora_inicio }} - {{ cita.hora_fin }} | {{ cita.cliente }} | {{ cita.descripcion }}</li>
+            <li>{{ cita.fecha }} | {{ cita.hora_inicio }} - {{ cita.hora_fin }} | {{ cita.cliente }} | {{ cita.descripcion }}</li>
         {% empty %}
-            <li>No hay citas para esta fecha.</li>
+            <li>No hay citas para este rango de fechas.</li>
         {% endfor %}
     </ul>
 {% endif %}
